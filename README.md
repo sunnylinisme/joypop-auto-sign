@@ -6,6 +6,24 @@
 
 [直接建立自己的副本](https://github.com/sunnylinisme/joypop-auto-sign/generate)
 
+## 畫面是英文也能照著填
+
+以下括號內中文是繁體中文操作說明，並非宣稱 GitHub 畫面有相同的官方繁中按鈕。英文保留畫面上的名稱，操作時找括號前的英文即可。Repository 在此指 GitHub 儲存庫，也就是本教學所稱的專案。
+
+| 畫面英文 | 中文意思 | 操作方式 |
+|---|---|---|
+| Name | 設定名稱 | 原樣複製教學指定的英文大寫名稱，例如 ACCOUNT |
+| Secret | 私密內容 | 填自己的 Email、密碼或 Token，不要填 ACCOUNT 等設定名稱 |
+| Value | 變數的值 | 啟用開關填小寫 true |
+| Add secret | 新增並儲存私密資料 | 每新增一項帳密按一次 |
+| Add variable | 新增並儲存變數 | 新增啟用開關後按一次 |
+| Update secret | 更新私密資料 | 修改已儲存的密碼或 Token |
+| Save | 儲存 | 儲存畫面上的修改 |
+
+**ACCOUNT、PASSWORD、MEMBER_ID、JOYPOP_ENABLED 等固定名稱不能翻成中文，也不要加空白。中文只用來說明欄位用途。**
+
+例如新增登入帳號，Name 填 ACCOUNT，Secret 填自己的完整 Joypop Email，再按 Add secret。新增密碼時重新按 New repository secret，Name 填 PASSWORD，Secret 才填自己的密碼。兩項要分開新增。
+
 ## 1. 準備資料
 
 | 必備資料 | 取得方式 |
@@ -21,26 +39,26 @@ Telegram 是選用功能，暫時不設定也能簽到。
 ## 2. 建立私人副本
 
 1. 登入自己的 GitHub 帳號。
-2. 開啟本範本，點右上方 **Use this template → Create a new repository**。也可使用上方的直接建立連結。
-3. Owner 選自己的帳號。
-4. Repository name 自訂，例如 joypop-checkin。
-5. Visibility 選 **Private**。
-6. 按 **Create repository**。
-7. 等待副本檔案與工作流程初始化完成，再進入 Actions。若立刻出現 workflow not found 或 404，稍候重新整理，確認左側已出現 Joypop daily sign 後再執行。
+2. 開啟本範本，點右上方 **Use this template（使用此範本） → Create a new repository（建立新專案）**。也可使用上方的直接建立連結。
+3. Owner（擁有者） 選自己的帳號。
+4. Repository name（專案名稱） 自訂，例如 joypop-checkin。
+5. Visibility（可見範圍） 選 **Private（私人）**。
+6. 按 **Create repository（建立專案）**。
+7. 等待副本檔案與工作流程初始化完成，再進入 Actions（工作流程與執行紀錄）。若立刻出現 workflow not found 或 404，稍候重新整理，確認左側已出現 Joypop daily sign 後再執行。
 
 後續所有設定都在「自己的新專案」操作。請核對網址是自己的帳號及專案名稱。
 
-若找不到 Use this template，先確認已登入，並使用電腦瀏覽器或手機的桌面版網站。
+若找不到 Use this template（使用此範本），先確認已登入，並使用電腦瀏覽器或手機的桌面版網站。
 
-## 3. 新增帳密 Secrets
+## 3. 新增帳密 Secrets（私密資料）
 
 在自己的副本開啟：
 
-**Settings → Secrets and variables → Actions → Secrets → New repository secret**
+**Settings（設定） → Secrets and variables（私密資料與變數） → Actions（工作流程與執行紀錄） → Secrets（私密資料） → New repository secret（新增專案私密資料）**
 
-每一項都分別新增，Name 必須完全一致，Secret 填自己的內容。
+每一項都分別新增。Name（設定名稱）照下表原樣複製，Secret（私密內容）填自己的資料。
 
-| Name | Secret 要填什麼 | 必填 |
+| Name（設定名稱，原樣複製） | Secret（私密內容，填自己的資料） | 必填 |
 |---|---|---|
 | ACCOUNT | Joypop 登入 Email | 是 |
 | PASSWORD | Joypop 登入密碼 | 是 |
@@ -48,17 +66,17 @@ Telegram 是選用功能，暫時不設定也能簽到。
 | TELEGRAM_BOT_TOKEN | 自己的 Telegram Bot Token | 選填 |
 | TELEGRAM_CHAT_ID | 接收對話的數字 ID，包含原有負號 | 選填 |
 
-每次填完按 **Add secret**，再新增下一項。請勿在程式碼、README、Issue 或聊天截圖裡公開密碼和 Token。
+每次填完按 **Add secret（新增並儲存私密資料）**，再新增下一項。請勿在程式碼、README、Issue 或聊天截圖裡公開密碼和 Token。
 
-Secrets 儲存後無法從 GitHub 頁面讀回原值，忘記時直接更新該 Secret。更換 Joypop 密碼後，也要更新 PASSWORD。
+Secrets（私密資料） 儲存後無法從 GitHub 頁面讀回原值，忘記時直接更新該 Secret。更換 Joypop 密碼後，也要更新 PASSWORD。
 
 ## 4. 先跑離線測試
 
-1. 進入 **Actions**。如果 GitHub 要求啟用 Actions，依畫面啟用。
+1. 進入 **Actions（工作流程與執行紀錄）**。如果 GitHub 要求啟用 Actions（工作流程與執行紀錄），依畫面啟用。
 2. 左側選 **Joypop daily sign**。
-3. 點 **Run workflow**，Branch 選 main。
-4. 只勾選 **offline_only**。
-5. 按綠色 **Run workflow**。
+3. 點 **Run workflow（執行工作流程）**，Branch（分支） 選 main。
+4. 只勾選 **offline_only（僅執行模擬測試）**。畫面也可能直接顯示中文說明「僅執行模擬測試」。
+5. 按綠色 **Run workflow（執行工作流程）**。
 6. 等待工作完成，點開執行紀錄確認為綠色。
 
 這一步只用模擬網頁驗證程式，不會登入 Joypop、不會領點或發 TG。通過仍需下一步驗證真實帳號。
@@ -67,33 +85,37 @@ Secrets 儲存後無法從 GitHub 頁面讀回原值，忘記時直接更新該 
 
 先到：
 
-**Settings → Secrets and variables → Actions → Variables → New repository variable**
+**Settings（設定） → Secrets and variables（私密資料與變數） → Actions（工作流程與執行紀錄） → Variables（一般變數） → New repository variable（新增專案變數）**
 
-| Name | Value |
+| Name（設定名稱） | Value（變數的值） |
 |---|---|
 | JOYPOP_ENABLED | true |
 
+Value 欄位只填 true，四個小寫英文字母，不加引號、空白或中文。
+
+填好後按 Add variable（新增並儲存變數）。注意這一項在 Variables（一般變數）分頁，與前面的 Secrets（私密資料）不同。
+
 新增後，正式自動排程便會啟用。請在帳密已填妥時操作，排程若在此時觸發，也可能正式簽到。
 
-回到 **Actions → Joypop daily sign → Run workflow**：
+回到 **Actions（工作流程與執行紀錄） → Joypop daily sign → Run workflow（執行工作流程）**：
 
-1. Branch 選 main。
-2. 取消 offline_only。
-3. 勾選 **read_only**。
-4. 按 Run workflow。
+1. Branch（分支） 選 main。
+2. 取消 offline_only（僅執行模擬測試）。
+3. 勾選 **read_only（唯讀檢查，不簽到）**。畫面也可能直接顯示「唯讀診斷，不簽到或發通知」。
+4. 按 Run workflow（執行工作流程）。
 
-這次會登入、核對會員及讀取卡片，不點擊簽到或發 TG。成功後點開 Summary，確認遮罩帳號及會員編號是自己的。
+這次會登入、核對會員及讀取卡片，不點擊簽到或發 TG。成功後點開 Summary（結果摘要），確認遮罩帳號及會員編號是自己的。
 
 ## 6. 執行第一次正式簽到
 
-再次點 **Run workflow**，Branch 選 main，兩個選項都不要勾選，再執行。
+再次點 **Run workflow（執行工作流程）**，Branch（分支） 選 main，兩個選項都不要勾選，再執行。
 
 **這次會真的領取可領的簽到點數。** 若今天已領取，就顯示「今天已簽到」，不重複領取。
 
-| Run workflow 選項 | 行為 |
+| Run workflow（執行工作流程） 選項 | 行為 |
 |---|---|
-| offline_only 勾選 | 僅執行模擬測試 |
-| 只勾 read_only | 登入並讀取狀態，不領點 |
+| offline_only（僅執行模擬測試）勾選 | 僅執行模擬測試 |
+| 只勾 read_only（唯讀檢查） | 登入並讀取狀態，不領點 |
 | 兩項都不勾 | 正式簽到，需已啟用 JOYPOP_ENABLED |
 
 ## 7. 自動排程與執行紀錄
@@ -109,7 +131,7 @@ Secrets 儲存後無法從 GitHub 頁面讀回原值，忘記時直接更新該 
 
 GitHub Cron 可能延遲數小時或漏跑，設定了時間不代表準時開始。公開專案長期沒有活動也可能停用排程。需要較固定的觸發時段，可以另外使用 Home Assistant／Node-RED 呼叫 workflow_dispatch；這屬於進階設定，需要另行建立自己的 GitHub Token。
 
-在 Actions 執行列表中：
+在 Actions（工作流程與執行紀錄） 執行列表中：
 
 | 標示 | 意義 |
 |---|---|
@@ -117,15 +139,15 @@ GitHub Cron 可能延遲數小時或漏跑，設定了時間不代表準時開�
 | Manually run | 網頁手動執行或外部 API 觸發 |
 | Queued | GitHub 已接受，等候執行器 |
 | In progress | 執行中 |
-| 綠色成功 | 流程成功，仍要看 Summary 是新領點還是已簽到 |
+| 綠色成功 | 流程成功，仍要看 Summary（結果摘要） 是新領點還是已簽到 |
 | 紅色失敗 | 開啟該次執行，查看失敗階段 |
 | Skipped | 工作被條件略過，先核對啟用變數和選項 |
 
-Summary 會顯示遮罩信箱、會員編號前三碼和結果。本公開範本不會把結果提交成 STATUS.md，請以 Actions Summary 與 TG 為準。
+Summary（結果摘要） 會顯示遮罩信箱、會員編號前三碼和結果。本公開範本不會把結果提交成 STATUS.md，請以 Actions（工作流程與執行紀錄） Summary（結果摘要） 與 TG 為準。
 
 ## 8. Telegram 通知（選用）
 
-已有 Bot 的人，可直接用自己的 Bot Token 和 Chat ID，填入第 3 步兩項 TG Secrets。
+已有 Bot 的人，可直接用自己的 Bot Token 和 Chat ID，填入第 3 步兩項 TG Secrets（私密資料）。
 
 尚未建立 Bot，可在 Telegram 向官方 **@BotFather** 建立 Bot，取得 Token。再開啟自己建立的 Bot 對話並按 Start，取得自己的接收對話 Chat ID 後設定。群組 ID 若含負號必須保留，Bot 也必須有在該群組傳訊的權限。
 
@@ -143,7 +165,7 @@ Summary 會顯示遮罩信箱、會員編號前三碼和結果。本公開範本
 
 ## 9. 多帳號使用
 
-目前一個副本對應一組帳號。要使用多個帳號，就重複建立不同私人副本，例如 joypop-account-1 和 joypop-account-2，各自設定 Secrets 與 JOYPOP_ENABLED。
+目前一個副本對應一組帳號。要使用多個帳號，就重複建立不同私人副本，例如 joypop-account-1 和 joypop-account-2，各自設定 Secrets（私密資料） 與 JOYPOP_ENABLED。
 
 TG 可以共用同一個接收對話，通知會顯示遮罩帳號。不同專案及 Chrome 套件沒有共用鎖，避免同一帳號同時啟用多套簽到。請確認多帳號使用符合 Joypop 平台規範。
 
@@ -152,9 +174,9 @@ TG 可以共用同一個接收對話，通知會顯示遮罩帳號。不同專�
 | 問題 | 檢查方式 |
 |---|---|
 | 點分享連結出現 404 | 使用本公開範本網址，名稱沒有 private；建立副本前先登入 GitHub |
-| Use this template 無法使用 | 請記下錯誤原文，確認帳號可以建立專案，並試用頁首直接建立連結 |
-| 找不到 Run workflow | 確認在自己的副本、選中 Joypop daily sign、預設分支為 main，且有寫入權限 |
-| 工作被略過 | JOYPOP_ENABLED 應在 Variables，值必須是小寫 true；離線測試可不開啟此變數 |
+| Use this template（使用此範本） 無法使用 | 請記下錯誤原文，確認帳號可以建立專案，並試用頁首直接建立連結 |
+| 找不到 Run workflow（執行工作流程） | 確認在自己的副本、選中 Joypop daily sign、預設分支為 main，且有寫入權限 |
+| 工作被略過 | JOYPOP_ENABLED 應在 Variables（一般變數），值必須是小寫 true；離線測試可不開啟此變數 |
 | 登入失敗 | 確認 Email 登入密碼有效，Google 登入成功不代表 Email 密碼已設定 |
 | 會員編號不符 | 確認 Email 與會員編號屬於同一個帳號 |
 | 未辨識每日簽到卡片 | 可能是網頁載入、平台改版或驗證問題，請保留時間和失敗階段，不要公開帳密 |
@@ -166,7 +188,7 @@ TG 可以共用同一個接收對話，通知會顯示遮罩帳號。不同專�
 
 ## 副本實測紀錄
 
-2026/12/28 使用 Use this template 對應的 GitHub 範本建立功能建立全新私人副本，驗證 Secrets 與 Variables 均為空。建立初期曾出現工作流程尚未註冊的暫時 404，初始化完成後可正常執行。副本雲端離線測試成功，未啟用時工作正確略過；啟用但缺少帳密時，在「檢查設定」停止，未登入或領點。驗收後已將副本 JOYPOP_ENABLED 設回 false。
+2026/12/28 使用 Use this template（使用此範本） 對應的 GitHub 範本建立功能建立全新私人副本，驗證 Secrets（私密資料） 與 Variables（一般變數） 均為空。建立初期曾出現工作流程尚未註冊的暫時 404，初始化完成後可正常執行。副本雲端離線測試成功，未啟用時工作正確略過；啟用但缺少帳密時，在「檢查設定」停止，未登入或領點。驗收後已將副本 JOYPOP_ENABLED 設回 false。
 
 本機模擬或離線測試不代表每位使用者的真實帳號都能登入，仍須依第 5 步自行核對會員。
 
@@ -176,7 +198,7 @@ TG 可以共用同一個接收對話，通知會顯示遮罩帳號。不同專�
 
 簽到送出前會重新核對卡片，單次執行遇到結果不明只重查、不再點擊。網站變更、人機驗證及額外驗證仍可能需要人工處理。
 
-GitHub Actions 費用依帳戶方案、執行時間及用量而定，請確認自己的額度。
+GitHub Actions（工作流程與執行紀錄） 費用依帳戶方案、執行時間及用量而定，請確認自己的額度。
 
 ## 開發者本機測試
 
