@@ -26,6 +26,7 @@ Telegram 是選用功能，暫時不設定也能簽到。
 4. Repository name 自訂，例如 joypop-checkin。
 5. Visibility 選 **Private**。
 6. 按 **Create repository**。
+7. 等待副本檔案與工作流程初始化完成，再進入 Actions。若立刻出現 workflow not found 或 404，稍候重新整理，確認左側已出現 Joypop daily sign 後再執行。
 
 後續所有設定都在「自己的新專案」操作。請核對網址是自己的帳號及專案名稱。
 
@@ -162,6 +163,14 @@ TG 可以共用同一個接收對話，通知會顯示遮罩帳號。不同專�
 | 第一次有紅色錯誤，更新後還在 | 歷史失敗紀錄會保留，查看最新一次執行結果 |
 | 想暫停簽到 | 將 JOYPOP_ENABLED 改為 false；日後改回 true 可恢復 |
 | 要回報問題 | 提供日期、觸發方式、失敗階段及已遮罩截圖，切勿提供 Secret |
+
+## 副本實測紀錄
+
+2026/12/28 使用 Use this template 對應的 GitHub 範本建立功能建立全新私人副本，驗證 Secrets 與 Variables 均為空。建立初期曾出現工作流程尚未註冊的暫時 404，初始化完成後可正常執行。副本雲端離線測試成功，未啟用時工作正確略過；啟用但缺少帳密時，在「檢查設定」停止，未登入或領點。驗收後已將副本 JOYPOP_ENABLED 設回 false。
+
+[副本雲端離線測試紀錄](https://github.com/sunnylinisme/joypop-template-check-20261228220958/actions/runs/52312064207)位於私人驗收副本，僅維護者可讀。
+
+本機模擬或離線測試不代表每位使用者的真實帳號都能登入，仍須依第 5 步自行核對會員。
 
 ## 更新與限制
 
