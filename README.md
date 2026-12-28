@@ -4,9 +4,9 @@
 
 ### [開啟「從零開始・中英文圖解教學」](docs/新手圖解教學.md)
 
-從註冊帳號、Create a new repository 各欄位，到填帳密、測試及正式簽到，依序附中文說明與欄位示意圖。已熟悉 GitHub 的人可閱讀下方快速設定。
+從註冊帳號、Create a new repository 各欄位，到填帳密、測試及正式簽到，依序附中文說明與 GitHub 實際操作截圖。已熟悉 GitHub 的人可閱讀下方快速設定。
 
-![建立私人副本欄位示意](docs/images/02-repository.png)
+![GitHub 建立私人副本實際畫面](docs/images/real-02-repository.jpg)
 
 讓自己的 GitHub 專案每天檢查 Joypop 簽到，支援 Email 登入、會員核對、七天循環與 Telegram 通知。設定完成後，GitHub 雲端執行，不需要電腦保持開機。
 
