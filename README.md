@@ -49,7 +49,7 @@ Telegram 是選用功能，暫時不設定也能簽到。
 ## 2. 建立私人副本
 
 1. 登入自己的 GitHub 帳號。
-2. 開啟本範本，點右上方 **Use this template（使用此範本） → Create a new repository（建立新專案）**。也可使用上方的直接建立連結。
+2. 使用頁首的「直接建立自己的副本」連結開啟建立頁面。若已在 Create a new repository 頁面，直接繼續填寫。從範本首頁進入的另一種方式請看圖解教學，兩種方式擇一即可。
 3. Owner（擁有者） 選自己的帳號。
 4. Repository name（專案名稱） 自訂，例如 joypop-checkin。
 5. Visibility（可見範圍） 選 **Private（私人）**。
