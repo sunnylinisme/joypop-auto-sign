@@ -1,0 +1,16 @@
+{
+  "name": "joypop-auto-sign",
+  "version": "1.0.0",
+  "description": "Joypop daily check-in template",
+  "scripts": {
+    "test": "node --test test.cjs",
+    "check": "node joypop.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "private": true,
+  "dependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

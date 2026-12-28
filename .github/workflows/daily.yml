@@ -1,0 +1,52 @@
+name: Joypop daily sign
+on:
+  schedule:
+    - cron: '0 19 * * *'
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+    inputs:
+      offline_only:
+        type: boolean
+        default: false
+        description: '僅執行模擬測試'
+      read_only:
+        type: boolean
+        default: false
+        description: '唯讀診斷，不簽到或發通知'
+permissions:
+  contents: read
+concurrency:
+  group: joypop-single
+  cancel-in-progress: false
+jobs:
+  sign:
+    if: github.ref == 'refs/heads/main' && (inputs.offline_only || vars.JOYPOP_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci --ignore-scripts --no-audit
+      - run: npm test
+      - name: Check member and sign only when eligible
+        if: ${{ !inputs.offline_only }}
+        id: daily
+        run: node joypop.cjs ${{ inputs.read_only && '--diagnose' || '--sign' }}
+        env:
+          ACCOUNT: ${{ secrets.ACCOUNT }}
+          PASSWORD: ${{ secrets.PASSWORD }}
+          MEMBER_ID: ${{ secrets.MEMBER_ID }}
+      - name: Notify Telegram
+        if: always() && !cancelled() && !inputs.read_only && !inputs.offline_only
+        run: node notify.cjs
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
