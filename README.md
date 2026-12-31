@@ -24,9 +24,9 @@
 |---|---|---|
 | Name | 設定名稱 | 原樣複製教學指定的英文大寫名稱，例如 ACCOUNT |
 | Secret | 私密內容 | 填自己的 Email、密碼或 Token，不要填 ACCOUNT 等設定名稱 |
-| Value | 變數的值 | 啟用開關填小寫 true |
+| Value | 變數的值 | 一般副本免填；要暫停填 false，恢復填 true |
 | Add secret | 新增並儲存私密資料 | 每新增一項帳密按一次 |
-| Add variable | 新增並儲存變數 | 新增啟用開關後按一次 |
+| Add variable | 新增並儲存變數 | 新增選用的暫停開關後按一次 |
 | Update secret | 更新私密資料 | 修改已儲存的密碼或 Token |
 | Save | 儲存 | 儲存畫面上的修改 |
 
@@ -136,7 +136,7 @@ GitHub Cron 可能延遲數小時或漏跑，設定了時間不代表準時開�
 | In progress | 執行中 |
 | 綠色成功 | 流程成功，仍要看 Summary（結果摘要） 是新領點還是已簽到 |
 | 紅色失敗 | 開啟該次執行，查看失敗階段 |
-| Skipped | 工作被條件略過，先核對啟用變數和選項 |
+| Skipped | 工作被條件略過，檢查是否手動停用或使用非 main 分支 |
 
 Summary（結果摘要） 會顯示遮罩信箱、會員編號前三碼和結果。本公開範本不會把結果提交成 STATUS.md，請以 Actions（工作流程與執行紀錄） Summary（結果摘要） 與 TG 為準。
 
