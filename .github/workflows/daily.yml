@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   sign:
-    if: github.ref == 'refs/heads/main' && (inputs.offline_only || vars.JOYPOP_ENABLED == 'true')
+    if: github.ref == 'refs/heads/main' && (inputs.offline_only || vars.JOYPOP_ENABLED != 'false')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

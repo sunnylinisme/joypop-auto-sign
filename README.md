@@ -91,30 +91,15 @@ Secrets（私密資料） 儲存後無法從 GitHub 頁面讀回原值，忘記�
 
 這一步只用模擬網頁驗證程式，不會登入 Joypop、不會領點或發 TG。通過仍需下一步驗證真實帳號。
 
-## 5. 啟用並測試真實帳號
+## 5. 測試真實帳號（預設啟用）
 
-先到：
+**新副本預設啟用，不需要新增 Variables 開關。** 填妥三項必填 Secrets 後，便可使用正式簽到及自動排程。請盡快填妥資料；尚未填好就觸發會在「檢查設定」停止。
 
-**Settings（設定） → Secrets and variables（私密資料與變數） → Actions（工作流程與執行紀錄） → Variables（一般變數） → New repository variable（新增專案變數）**
+到 Actions → Joypop daily sign → Run workflow，Branch 選 main，取消 offline_only，勾選 read_only（唯讀診斷，不簽到或發通知），再按 Run workflow。成功後查看 Summary 核對帳號。
 
-| Name（設定名稱） | Value（變數的值） |
-|---|---|
-| JOYPOP_ENABLED | true |
+若既有副本仍有 JOYPOP_ENABLED=false，需改為 true 或刪除此變數，並確認已更新工作流程。範本變更不會自動套用到既有副本。
 
-Value 欄位只填 true，四個小寫英文字母，不加引號、空白或中文。
-
-填好後按 Add variable（新增並儲存變數）。注意這一項在 Variables（一般變數）分頁，與前面的 Secrets（私密資料）不同。
-
-新增後，正式自動排程便會啟用。請在帳密已填妥時操作，排程若在此時觸發，也可能正式簽到。
-
-回到 **Actions（工作流程與執行紀錄） → Joypop daily sign → Run workflow（執行工作流程）**：
-
-1. Branch（分支） 選 main。
-2. 取消 offline_only（僅執行模擬測試）。
-3. 勾選 **read_only（唯讀檢查，不簽到）**。畫面也可能直接顯示「唯讀診斷，不簽到或發通知」。
-4. 按 Run workflow（執行工作流程）。
-
-這次會登入、核對會員及讀取卡片，不點擊簽到或發 TG。成功後點開 Summary（結果摘要），確認遮罩帳號及會員編號是自己的。
+需要暫停時，在 Settings → Secrets and variables → Actions → Variables 新增 JOYPOP_ENABLED，值填 false。恢復可改為 true 或刪除此變數。
 
 ## 6. 執行第一次正式簽到
 
@@ -126,7 +111,7 @@ Value 欄位只填 true，四個小寫英文字母，不加引號、空白或中
 |---|---|
 | offline_only（僅執行模擬測試）勾選 | 僅執行模擬測試 |
 | 只勾 read_only（唯讀檢查） | 登入並讀取狀態，不領點 |
-| 兩項都不勾 | 正式簽到，需已啟用 JOYPOP_ENABLED |
+| 兩項都不勾 | 正式簽到，預設啟用 |
 
 ## 7. 自動排程與執行紀錄
 
@@ -186,7 +171,7 @@ TG 可以共用同一個接收對話，通知會顯示遮罩帳號。不同專�
 | 點分享連結出現 404 | 使用本公開範本網址，名稱沒有 private；建立副本前先登入 GitHub |
 | Use this template（使用此範本） 無法使用 | 請記下錯誤原文，確認帳號可以建立專案，並試用頁首直接建立連結 |
 | 找不到 Run workflow（執行工作流程） | 確認在自己的副本、選中 Joypop daily sign、預設分支為 main，且有寫入權限 |
-| 工作被略過 | JOYPOP_ENABLED 應在 Variables（一般變數），值必須是小寫 true；離線測試可不開啟此變數 |
+| 工作被略過 | 確認是否曾把 JOYPOP_ENABLED 設為 false，或執行分支不是 main |
 | 登入失敗 | 確認 Email 登入密碼有效，Google 登入成功不代表 Email 密碼已設定 |
 | 會員編號不符 | 確認 Email 與會員編號屬於同一個帳號 |
 | 未辨識每日簽到卡片 | 可能是網頁載入、平台改版或驗證問題，請保留時間和失敗階段，不要公開帳密 |
@@ -198,7 +183,7 @@ TG 可以共用同一個接收對話，通知會顯示遮罩帳號。不同專�
 
 ## 副本實測紀錄
 
-2026/12/28 使用 Use this template（使用此範本） 對應的 GitHub 範本建立功能建立全新私人副本，驗證 Secrets（私密資料） 與 Variables（一般變數） 均為空。建立初期曾出現工作流程尚未註冊的暫時 404，初始化完成後可正常執行。副本雲端離線測試成功，未啟用時工作正確略過；啟用但缺少帳密時，在「檢查設定」停止，未登入或領點。驗收後已將副本 JOYPOP_ENABLED 設回 false。
+2026/12/28 使用 Use this template（使用此範本） 對應的 GitHub 範本建立功能建立全新私人副本，驗證 Secrets（私密資料） 與 Variables（一般變數） 均為空。建立初期曾出現工作流程尚未註冊的暫時 404，初始化完成後可正常執行。副本雲端離線測試成功，舊版未啟用時工作正確略過；啟用但缺少帳密時，在「檢查設定」停止，未登入或領點。驗收後已將副本 JOYPOP_ENABLED 設回 false。
 
 本機模擬或離線測試不代表每位使用者的真實帳號都能登入，仍須依第 5 步自行核對會員。
 
